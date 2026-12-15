@@ -12,6 +12,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 class StationRegistryTest {
 
@@ -651,5 +653,32 @@ class StationRegistryTest {
         assertEquals(Line.GOMEL_KALINKOVICHI, mozyr.line());
         assertEquals(StationType.FREIGHT, mozyr.type());
         assertEquals(138, mozyr.distanceFromGomelKm());
+    }
+    @Test
+    @DisplayName("countByLine возвращает количество станций по каждому направлению")
+    void countByLineReturnsCorrectCounts() {
+        Map<Line, Long> counts = registry.countByLine();
+        long total = counts.values().stream().mapToLong(Long::longValue).sum();
+        assertEquals(registry.all().size(), total,
+                "Сумма станций по направлениям должна равняться общему числу станций");
+    }
+
+    @Test
+    @DisplayName("countByLine не включает направления без станций")
+    void countByLineExcludesEmptyLines() {
+        Map<Line, Long> counts = registry.countByLine();
+        assertTrue(counts.values().stream().allMatch(c -> c > 0),
+                "Направления без станций не должны попадать в результат");
+    }
+
+    @Test
+    @DisplayName("countByLine корректно считает станции для конкретного направления")
+    void countByLineCountsSpecificLine() {
+        Map<Line, Long> counts = registry.countByLine();
+        long expected = registry.all().stream()
+                .filter(s -> s.line() == Line.GOMEL_KALINKOVICHI)
+                .count();
+        assertEquals(expected, counts.get(Line.GOMEL_KALINKOVICHI),
+                "Количество станций направления GOMEL_KALINKOVICHI должно совпадать");
     }
 }
