@@ -4,6 +4,8 @@ package by.bsut.staris.stations;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /** Справочник станций Гомельского отделения Белорусской железной дороги. */
 public final class StationRegistry {
@@ -170,5 +172,9 @@ public final class StationRegistry {
                         .comparingInt(Station::distanceFromGomelKm)
                         .thenComparing(Station::name))
                 .toList();
+    }
+    public Map<Line, Long> countByLine() {
+        return stations.stream()
+                .collect(Collectors.groupingBy(Station::line, Collectors.counting()));
     }
 }
