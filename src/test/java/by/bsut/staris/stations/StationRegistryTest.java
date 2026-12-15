@@ -640,5 +640,16 @@ class StationRegistryTest {
                             == current.distanceFromGomelKm()
                     && previous.name().compareTo(current.name()) <= 0));
         }
+
+    }
+    @Test
+    void mozyrExistsWithCorrectAttributes() {
+        Station mozyr = registry.all().stream()
+                .filter(s -> s.name().equals("Мозырь"))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("Станция Мозырь не найдена"));
+        assertEquals(Line.GOMEL_KALINKOVICHI, mozyr.line());
+        assertEquals(StationType.FREIGHT, mozyr.type());
+        assertEquals(138, mozyr.distanceFromGomelKm());
     }
 }
