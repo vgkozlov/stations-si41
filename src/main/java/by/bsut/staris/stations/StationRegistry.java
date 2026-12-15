@@ -43,7 +43,9 @@ public final class StationRegistry {
                 new Station("Житковичи", Line.LUNINETS_KALINKOVICHI,
                         StationType.INTERMEDIATE, 215),
                 new Station("Добруш", Line.GOMEL_BRYANSK,
-                        StationType.FREIGHT, 25)
+                        StationType.FREIGHT, 25),
+                new Station("Мозырь", Line.GOMEL_KALINKOVICHI,
+                        StationType.FREIGHT, 138)
         );
     }
 
